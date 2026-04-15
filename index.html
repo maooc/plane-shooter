@@ -164,7 +164,7 @@
                     y: this.y,
                     width: 6,
                     height: 15,
-                    speed: 10
+                    speed: -10
                 });
             }
 
@@ -324,8 +324,9 @@
             }
 
             spawnEnemy() {
-                const x = Math.random() * (canvas.width - 40);
-                this.enemies.push(new Enemy(x, -40, 'normal'));
+                const enemyWidth = 40;
+                const x = Math.random() * (canvas.width - enemyWidth);
+                this.enemies.push(new Enemy(Math.max(0, Math.min(canvas.width - enemyWidth, x)), -40, 'normal'));
             }
 
             createExplosion(x, y, color) {
@@ -428,7 +429,7 @@
                 this.player.update(this.keys);
 
                 for (let i = this.player.bullets.length - 1; i >= 0; i--) {
-                    this.player.bullets[i].y -= this.player.bullets[i].speed;
+                    this.player.bullets[i].y += this.player.bullets[i].speed;
                     if (this.player.bullets[i].y < 0) {
                         this.player.bullets.splice(i, 1);
                     }
