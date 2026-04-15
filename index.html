@@ -324,7 +324,9 @@
             }
 
             spawnEnemy() {
-                const x = Math.random() * (canvas.width - 40);
+                const enemyWidth = 40;
+                const maxX = canvas.width - enemyWidth - 1;
+                const x = Math.random() * maxX;
                 this.enemies.push(new Enemy(x, -40, 'normal'));
             }
 
